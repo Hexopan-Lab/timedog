@@ -1,0 +1,40 @@
+{
+  "name": "timedog",
+  "productName": "TimeDog",
+  "version": "0.1.0",
+  "description": "A minimal daily task board for macOS: your tasks on the left, a timeline of meetings and the tasks they hand you on the right.",
+  "author": "TimeDog contributors",
+  "homepage": "https://github.com/Hexopan-Lab/timedog",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hexopan-Lab/timedog.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Hexopan-Lab/timedog/issues"
+  },
+  "license": "MIT",
+  "private": true,
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "app:mac": "electron-vite build && electron-builder --mac --dir --publish never",
+    "dist:mac": "electron-vite build && electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "electron": "44.7.0",
+    "electron-builder": "26.15.3",
+    "electron-vite": "5.0.0",
+    "lucide-react": "1.55.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "zustand": "5.0.15"
+  }
+}
