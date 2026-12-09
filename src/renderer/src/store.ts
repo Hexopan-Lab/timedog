@@ -85,21 +85,42 @@ export const toggleTimer = (taskId: string): void =>
     return wasRunning ? base : { ...base, running: { taskId, since: Date.now() } }
   })
 
-const TIME = /\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/
+const CLOCK = '([01]?\\d|2[0-3])[:.]([0-5]\\d)'
+// "14:00", "14:00-15:30", "14:00 to 15:30", "14:00 45m", "14:00 for 1.5h"
+const WHEN = new RegExp(`\\b${CLOCK}(?:\\s*(?:-|–|to)\\s*${CLOCK}\\b|\\s+(?:for\\s+)?(\\d+(?:\\.\\d+)?)\\s*(h|hr|hrs|hours?|m|min|mins|minutes?)\\b)?`, 'i')
+
+const parseMeeting = (text: string): { title: string; time: string | null; minutes: number | null } => {
+  const match = WHEN.exec(text)
+  const title = text.replace(WHEN, '').replace(/\s+(at|@)\s*$/i, '').replace(/\s+/g, ' ').trim()
+  if (match === null) return { title, time: null, minutes: null }
+  const start = Number(match[1]) * 60 + Number(match[2])
+  let length: number | null = null
+  if (match[3] !== undefined) length = Number(match[3]) * 60 + Number(match[4]) - start
+  else if (match[5] !== undefined) length = Math.round(Number(match[5]) * (/^h/i.test(match[6] ?? '') ? 60 : 1))
+  const minutes = length === null || length <= 0 ? null : Math.min(length, 24 * 60 - 1 - start)
+  return { title, time: `${pad(Number(match[1]))}:${match[2] ?? '00'}`, minutes: minutes !== null && minutes > 0 ? minutes : null }
+}
 
 export const addMeeting = (text: string, day: string): string | null => {
-  const match = TIME.exec(text)
-  const now = new Date()
-  const time = match === null ? `${pad(now.getHours())}:${pad(now.getMinutes())}` : `${pad(Number(match[1]))}:${match[2] ?? '00'}`
-  const title = text.replace(TIME, '').replace(/\s+(at|@)\s*$/i, '').replace(/\s+/g, ' ').trim()
+  const { title, time, minutes } = parseMeeting(text)
   if (title === '') return null
-  const meeting: Meeting = { id: id(), day, title, time, notes: [], createdAt: Date.now() }
+  const now = new Date()
+  const meeting: Meeting = { id: id(), day, title, time: time ?? `${pad(now.getHours())}:${pad(now.getMinutes())}`, notes: [], createdAt: Date.now() }
+  if (minutes !== null) meeting.minutes = minutes
   change((d) => ({ ...d, meetings: [...d.meetings, meeting] }))
   return meeting.id
 }
 
-export const editMeeting = (meetingId: string, title: string): void => {
-  if (title.trim() !== '') patchMeeting(meetingId, (m) => ({ ...m, title: title.trim() }))
+// NOTE: the edited text may carry a new time or length; without one the meeting keeps what it had
+export const editMeeting = (meetingId: string, text: string): void => {
+  const { title, time, minutes } = parseMeeting(text)
+  if (title === '') return
+  patchMeeting(meetingId, (m) => {
+    const next: Meeting = { ...m, title, time: time ?? m.time }
+    if (minutes !== null) next.minutes = minutes
+    else if (time !== null) delete next.minutes
+    return next
+  })
 }
 
 export const removeMeeting = (meetingId: string): void => {

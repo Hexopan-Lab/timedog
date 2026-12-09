@@ -21,6 +21,8 @@ export interface Meeting {
   day: string
   title: string
   time: string
+  // NOTE: length in minutes; absent on meetings saved without one, which count as DEFAULT_MINUTES
+  minutes?: number
   notes: Note[]
   createdAt: number
 }

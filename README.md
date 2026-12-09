@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-dark.png" width="820" alt="TimeDog in dark mode: tasks on the left, a timeline of meetings on the right">
+  <img src="docs/screenshot-dark.png" width="820" alt="TimeDog in dark mode: tasks on the left, a timeline of meetings and the plan for the day on the right">
 </p>
 
 TimeDog is for days that start with a list and fill up with meetings. In the morning you write down what matters. In each meeting you type the tasks you are handed. Later, at your desk or in the lab, everything you owe is on one screen, next to the meeting it came from.
@@ -25,9 +25,10 @@ It is free, open source, and keeps your data on your Mac. No account, no sync, n
 ## How it works
 
 - **My day (left)**: the tasks you already know about. Mark the important ones as priorities and they stay on top.
-- **Meetings (right)**: a timeline of the day. Add a meeting, then type the tasks you are given. Each task is stamped with the time you wrote it, and a line shows where "now" is.
+- **Timeline (right)**: the day in order. Add a meeting, then type the tasks you are given. Each task is stamped with the time you wrote it. A red line shows where "now" is, the meeting you are in is highlighted, and the next one shows how long you have until it starts.
+- **Plan**: the free time between now and your next meetings is filled with what is still open, in order: the task you are timing, today's priorities, tasks carried over from earlier days, then the rest. Each task gets half an hour; anything that does not fit is counted at the bottom.
 - **Tick things off**: done tasks stay where they are, struck through, so you can see the day fill in.
-- **Pending**: anything you did not finish shows up at the top of the next day, labelled with its date and meeting, until you tick it.
+- **Carried over**: anything you did not finish stays at the top of the left panel, grouped by the day you added it ("Yesterday", "6 days ago") with the meeting it came from, until you tick it. Click the heading to fold it away.
 - **Timer**: start a timer on the task you are working on; the time stays with the task.
 - **Light and dark**: follows your system setting.
 
@@ -64,7 +65,7 @@ Requires macOS 12 or newer.
 | `⌘[` / `⌘]` | Previous / next day |
 | `⌘T` | Back to today |
 
-A meeting can carry its time: type `Lab sync 14:00`. Without one, it gets the current time.
+A meeting can carry its time and length: type `Lab sync 14:00`, `Lab sync 14:00-15:30` or `Lab sync 14:00 45m`. Without a time it gets the current time; without a length it counts as 30 minutes. Double-click a meeting to change either.
 
 ## Your data
 
